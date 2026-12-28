@@ -37,6 +37,17 @@ set -gx CARGO_HOME "$XDG_DATA_HOME"/cargo
 
 # Node.js
 set -gx NVM_DIR "$XDG_DATA_HOME"/nvm
+set -gx NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME"/npm/npmrc
+
+# Go
+set -gx GOPATH "$XDG_DATA_HOME"/go
+fish_add_path -g "$XDG_DATA_HOME/go/bin"
+
+# Python
+set -gx PYTHON_HISTORY "$XDG_STATE_HOME"/python/history
+
+# TeX
+set -gx TEXMFVAR "$XDG_CACHE_HOME"/texlive/texmf-var
 
 # Dart & Flutter
 set -gx PUB_CACHE "$XDG_DATA_HOME"/dart/pub-cache

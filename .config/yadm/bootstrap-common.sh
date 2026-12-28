@@ -67,11 +67,6 @@ enable_user_services() {
     if ! systemctl --user enable --now podman.socket; then
         FAILED_UNITS+=("podman.socket")
     fi
-    if [[ -f "$XDG_CONFIG_HOME/systemd/user/kompact.service" ]]; then
-        if ! systemctl --user enable --now kompact.service; then
-            FAILED_UNITS+=("kompact.service")
-        fi
-    fi
     if [[ -f "$XDG_CONFIG_HOME/systemd/user/rclone-bisync-obsidian.timer" && -f "$XDG_CONFIG_HOME/rclone/rclone.conf" ]]; then
         if ! systemctl --user enable --now rclone-bisync-obsidian.timer; then
             FAILED_UNITS+=("rclone-bisync-obsidian.timer")
