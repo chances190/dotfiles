@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "@tarquinen/opencode-dcp@latest",
+    "@slkiser/opencode-quota@latest",
+    "./plugins/permission-policy",
+    "./plugins/agent-sandbox",
+    "./plugins/permission-rationale",
+    "./plugins/agent-switch-notice.ts"
+  ],
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "disabled": false,
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "deepwiki": {
+      	"type": "remote",
+        "disabled": false,
+        "url": "https://mcp.deepwiki.com/mcp"
+      }
+    }
+  },
+  // Ask-everything baseline; role/effect shell policy lives in ./plugins/permission-policy, then ./plugins/permission-judge triages asks.
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "ask" },
+    { "action": "compress", "resource": "*", "effect": "allow" },
+    { "action": "context7_*", "resource": "*", "effect": "allow" },
+    { "action": "deepwiki_*", "resource": "*", "effect": "allow" },
+
+    // Hard walls no role/plugin can approve.
+    { "action": "shell", "resource": "rm -rf /", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
+    { "action": "shell", "resource": "mkfs*", "effect": "deny" },
+    { "action": "shell", "resource": "dd *of=/dev/*", "effect": "deny" },
+  ],
+  "default_agent": "ask",
+  "agents": {
+    "plan": { "disabled": true },
+    "build": { "disabled": true },
+    "general": { "disabled": true },
+  },
+  "experimental": {
+    "subagent_depth": 1,
+  },
+  "provider": {
+    // Detected openrouter authentication; opencode-quota added this global provider declaration.
+    "openrouter": {},
+    // Detected opencode-go authentication; opencode-quota added this global provider declaration.
+    "opencode-go": {},
+    // Detected opencode authentication; opencode-quota added this global provider declaration.
+    "opencode": {}
+  },
+}

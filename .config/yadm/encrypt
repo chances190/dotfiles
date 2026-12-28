@@ -1,0 +1,3 @@
+# Files encrypted into ~/.local/share/yadm/archive by `yadm encrypt`
+.ssh/id_ed25519
+.ssh/known_hosts
