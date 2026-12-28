@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# shellcheck source=/dev/null
+source "$(dirname -- "${BASH_SOURCE[0]}")/bootstrap-common.sh"
+
+sudo apt-get update
+sudo apt-get upgrade -y
+
+read_list "$YADM_CONF_DIR/packages-debian.txt" apt_packages
+echo "Installing packages with apt..."
+if ! sudo apt-get install -y "${apt_packages[@]}"; then
+    for package in "${apt_packages[@]}"; do
+        if ! sudo apt-get install -y "$package"; then
+            FAILED_PACKAGES+=("apt:$package")
+        fi
+    done
+fi
+
+# Debian renames these binaries; fish config expects bat/fd.
+mkdir -p "$HOME/.local/bin"
+if command -v batcat >/dev/null 2>&1 && ! command -v bat >/dev/null 2>&1; then
+    ln -sf "$(command -v batcat)" "$HOME/.local/bin/bat"
+fi
+if command -v fdfind >/dev/null 2>&1 && ! command -v fd >/dev/null 2>&1; then
+    ln -sf "$(command -v fdfind)" "$HOME/.local/bin/fd"
+fi
+
+if [[ -f "$YADM_CONF_DIR/brew-packages.txt" ]]; then
+    if command -v brew >/dev/null 2>&1; then
+        read_list "$YADM_CONF_DIR/brew-packages.txt" brew_packages
+        echo "Installing packages with Homebrew..."
+        for package in "${brew_packages[@]}"; do
+            if ! brew install "$package"; then
+                FAILED_PACKAGES+=("brew:$package")
+            fi
+        done
+    else
+        echo "Skipping Homebrew packages (brew not installed)."
+    fi
+fi
+
+if [[ -f "$YADM_CONF_DIR/flatpak-apps.txt" ]]; then
+    if command -v flatpak >/dev/null 2>&1; then
+        flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
+        read_list "$YADM_CONF_DIR/flatpak-apps.txt" flatpak_apps
+        echo "Installing Flatpak apps..."
+        for app in "${flatpak_apps[@]}"; do
+            if ! flatpak install --user -y --noninteractive flathub "$app"; then
+                FAILED_PACKAGES+=("flatpak:$app")
+            fi
+        done
+    else
+        echo "Skipping Flatpak apps (flatpak not installed)."
+    fi
+fi
+
+setup_fish
+enable_user_services
+finish_bootstrap

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Opencode-DCP/opencode-dynamic-context-pruning/master/dcp.schema.json",
+
+  "compress": {
+    "mode": "range",
+    // Prune late to preserve prompt-cache hits; OpenCode compaction handles overflow first.
+    "maxContextLimit": "85%",
+    "minContextLimit": "65%",
+
+    "nudgeForce": "soft",
+    "nudgeFrequency": 10,
+    "iterationNudgeThreshold": 25,
+
+    // Compressing these is what makes a model re-read the same files forever.
+    "protectedTools": [
+      "read*",
+      "grep*",
+      "glob*",
+      "list*",
+      "context7_*",
+      "deepwiki_*"
+    ],
+
+    "protectUserMessages": true
+  },
+
+  "turnProtection": {
+    "enabled": true,
+    "turns": 4
+  },
+
+  "pruneNotification": "detailed",
+  "pruneNotificationType": "toast",
+
+  "experimental": {
+    "allowSubAgents": false
+  }
+}

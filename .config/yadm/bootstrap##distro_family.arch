@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# shellcheck source=/dev/null
+source "$(dirname -- "${BASH_SOURCE[0]}")/bootstrap-common.sh"
+
+sudo pacman -Syu --noconfirm
+
+if ! command -v paru >/dev/null 2>&1; then
+    echo "Installing paru..."
+    sudo pacman -S --noconfirm --needed git base-devel
+    build_dir="$(mktemp -d)"
+    trap 'rm -rf "$build_dir"' EXIT
+    git clone https://aur.archlinux.org/paru.git "$build_dir/paru"
+    if ! (cd "$build_dir/paru" && makepkg -si --noconfirm); then
+        echo "Failed to install paru."
+        exit 1
+    fi
+fi
+
+read_list "$YADM_CONF_DIR/packages-arch.txt" packages
+echo "Installing packages..."
+if ! paru -S --noconfirm --needed "${packages[@]}"; then
+    for package in "${packages[@]}"; do
+        if ! paru -S --noconfirm --needed "$package"; then
+            FAILED_PACKAGES+=("$package")
+        fi
+    done
+fi
+
+setup_fish
+enable_user_services
+finish_bootstrap

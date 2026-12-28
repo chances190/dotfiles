@@ -1,0 +1,10 @@
+# CLI tools installed via Homebrew (Linuxbrew) on non-Arch systems when brew exists.
+curlie
+eza
+git-delta
+micro
+ripgrep-all
+starship
+tealdeer
+unifetch
+vivid

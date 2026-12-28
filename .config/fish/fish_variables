@@ -12,4 +12,3 @@ SETUVAR --export fifc_fd_opts:\x2d\x2dhidden
 SETUVAR fifc_keybinding:\x09
 SETUVAR fifc_open_keybinding:ctrl\x2do
 SETUVAR fifc_rm_cmd:rm
-SETUVAR fish_user_paths:/home/chances/\x2ecache/\x2ebun/bin\x1e/home/chances/\x2elocal/bin

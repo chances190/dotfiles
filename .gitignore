@@ -6,6 +6,9 @@
 /.config/zsh/
 /.config/broot/
 
+# yadm alternate target generated from bootstrap##distro_family.*
+/.config/yadm/bootstrap
+
 # Secrets kept untracked until handled via Bitwarden / yadm archive
 /.ssh/id_ed25519
 /.ssh/known_hosts
@@ -14,3 +17,8 @@
 /.ssh/aur.pub
 /.ssh/laptop-sanches-ed25519
 /.ssh/laptop-sanches-ed25519.pub
+/.config/rclone/rclone.conf
+
+# Browser profile data and app caches
+/.config/librewolf/librewolf/*/
+/.config/Bitwarden CLI/

@@ -1,25 +1,31 @@
-# Debian/Ubuntu packages installed by yadm bootstrap
+# Debian/Ubuntu apt packages installed by yadm bootstrap
+# Only packages with real Debian packages belong here; CLI tools better
+# installed through Homebrew go in brew-packages.txt, desktop apps in
+# flatpak-apps.txt.
 
-# Core CLI
-bat
+# Core
 build-essential
-curlie
-eza
-fd-find
-fzf
+curl
+fish
+flatpak
 git
 gnupg
 libsecret-tools
-micro
 python3
+
+# CLI packages with Debian packages
+bat
+fd-find
+fzf
 ripgrep
-starship
 tldr
 trash-cli
 tree
 yadm
 zoxide
 
-# Shell
-fish
-vivid
+# Desktop and services
+fcitx5
+podman
+podman-compose
+rclone

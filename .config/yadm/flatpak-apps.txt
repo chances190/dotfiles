@@ -1,0 +1,4 @@
+# GUI apps installed from Flathub on Debian when flatpak is available.
+io.gitlab.librewolf-community
+com.visualstudio.code
+ai.opencode.opencode

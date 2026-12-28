@@ -43,6 +43,4 @@ rclone
 
 # Git and terminal add-ons
 git-delta
-lazygit
-rbw
 ripgrep-all
