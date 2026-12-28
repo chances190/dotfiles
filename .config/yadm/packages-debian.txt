@@ -1,0 +1,25 @@
+# Debian/Ubuntu packages installed by yadm bootstrap
+
+# Core CLI
+bat
+build-essential
+curlie
+eza
+fd-find
+fzf
+git
+gnupg
+libsecret-tools
+micro
+python3
+ripgrep
+starship
+tldr
+trash-cli
+tree
+yadm
+zoxide
+
+# Shell
+fish
+vivid

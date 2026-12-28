@@ -1,0 +1,48 @@
+# Arch packages installed by yadm bootstrap (paru handles AUR too)
+
+# Core CLI
+bat
+curlie
+eza
+fd
+fzf
+git
+gnupg
+micro
+python
+reflector
+ripgrep
+starship
+tealdeer
+trash-cli
+tree
+unifetch
+uutils-coreutils
+yadm
+zoxide
+
+# Shell
+fish
+fisher
+vivid
+
+# Desktop
+fcitx5
+ghostty
+git-credential-manager-bin
+librewolf-bin
+libsecret
+opencode
+ttf-cascadia-code-nerd
+visual-studio-code-bin
+
+# Services and sync
+podman
+podman-compose
+rclone
+
+# Git and terminal add-ons
+git-delta
+lazygit
+rbw
+ripgrep-all

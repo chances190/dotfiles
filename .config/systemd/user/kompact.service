@@ -1,0 +1,12 @@
+[Unit]
+Description=Kompact Context Compression Proxy
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/kompact proxy --port 7878 --openai-base-url https://openrouter.ai/api
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=default.target

@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ $EUID -eq 0 ]]; then
+    echo "Do not run bootstrap as root; sudo is used for package operations."
+    exit 1
+fi
+
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -41,17 +46,13 @@ fi
 
 echo "Detected distro: $DISTRO_ID ($DISTRO_FAMILY family)"
 
-clone_repo() {
-    local repo_url="$1"
-    local dest_dir="$2"
-
-    if [[ -d "$dest_dir/.git" ]]; then
-        git -C "$dest_dir" pull --ff-only || echo "Warning: failed to update $dest_dir"
-        return
+read_packages() {
+    local file="$1"
+    mapfile -t packages < <(awk '!/^[[:space:]]*#/ && NF {print $1}' "$file")
+    if [[ ${#packages[@]} -eq 0 ]]; then
+        echo "No packages found in $file."
+        exit 1
     fi
-
-    rm -rf "$dest_dir"
-    git clone --depth 1 "$repo_url" "$dest_dir"
 }
 
 if [[ "$DISTRO_FAMILY" == "arch" ]]; then
@@ -59,99 +60,60 @@ if [[ "$DISTRO_FAMILY" == "arch" ]]; then
     if ! command -v paru >/dev/null 2>&1; then
         echo "Installing paru..."
         sudo pacman -S --noconfirm --needed git base-devel
-        rm -rf /tmp/paru
-        git clone https://aur.archlinux.org/paru.git /tmp/paru
-        cd /tmp/paru
-        makepkg -si --noconfirm || {
+        build_dir="$(mktemp -d)"
+        trap 'rm -rf "$build_dir"' EXIT
+        git clone https://aur.archlinux.org/paru.git "$build_dir/paru"
+        if ! (cd "$build_dir/paru" && makepkg -si --noconfirm); then
             echo "Failed to install paru."
-            cd -
-            rm -rf /tmp/paru
             exit 1
-        }
-        cd -
-        rm -rf /tmp/paru
+        fi
     fi
 
-    packages=(
-        bat
-        curlie
-        eza
-        fd
-        fzf
-        fzf-tab-git
-        git
-        gnupg
-        micro
-        python
-        reflector
-        ripgrep
-        starship
-        tealdeer
-        trash-cli
-        tree
-        unifetch
-        uutils-coreutils
-        yadm
-        zoxide
-        zsh
-        zsh-autosuggestions
-        zsh-fast-syntax-highlighting
-    )
+    read_packages "$XDG_CONFIG_HOME/yadm/packages-arch.txt"
     echo "Installing packages..."
-    for package in "${packages[@]}"; do
-        if ! paru -S --noconfirm --needed "$package"; then
-            FAILED_PACKAGES+=("$package")
-        fi
-    done
+    if ! paru -S --noconfirm --needed "${packages[@]}"; then
+        for package in "${packages[@]}"; do
+            if ! paru -S --noconfirm --needed "$package"; then
+                FAILED_PACKAGES+=("$package")
+            fi
+        done
+    fi
 else
     sudo apt-get update
     sudo apt-get upgrade -y
 
-    packages=(
-        bat
-        build-essential
-        curlie
-        eza
-        fd-find
-        fzf
-        git
-        gnupg
-        micro
-        python3
-        ripgrep
-        starship
-        tldr
-        trash-cli
-        tree
-        yadm
-        zoxide
-        zsh
-    )
+    read_packages "$XDG_CONFIG_HOME/yadm/packages-debian.txt"
     echo "Installing packages..."
-    for package in "${packages[@]}"; do
-        if ! sudo apt-get install -y "$package"; then
-            FAILED_PACKAGES+=("$package")
-        fi
-    done
-
-    echo "Installing zsh plugins from git..."
-    PLUGIN_ROOT="$XDG_DATA_HOME/zsh/plugins"
-    mkdir -p "$PLUGIN_ROOT"
-    clone_repo "https://github.com/Aloxaf/fzf-tab.git" "$PLUGIN_ROOT/fzf-tab-git"
-    clone_repo "https://github.com/zsh-users/zsh-autosuggestions.git" "$PLUGIN_ROOT/zsh-autosuggestions"
-    clone_repo "https://github.com/zdharma-continuum/fast-syntax-highlighting.git" "$PLUGIN_ROOT/fast-syntax-highlighting"
-    clone_repo "https://github.com/jirutka/zsh-shift-select.git" "$PLUGIN_ROOT/zsh-shift-select"
+    if ! sudo apt-get install -y "${packages[@]}"; then
+        for package in "${packages[@]}"; do
+            if ! sudo apt-get install -y "$package"; then
+                FAILED_PACKAGES+=("$package")
+            fi
+        done
+    fi
 fi
 
-zsh_path="$(command -v zsh || true)"
-if [[ -z "$zsh_path" ]]; then
-    echo "zsh was not installed properly, aborting."
+fish_path="$(command -v fish || true)"
+if [[ -z "$fish_path" ]]; then
+    echo "fish was not installed properly, aborting."
     exit 1
 fi
 
-if [[ "${SHELL:-}" != "$zsh_path" ]]; then
-    echo "Changing default shell to zsh..."
-    chsh -s "$zsh_path"
+current_shell="$(getent passwd "$(id -un)" | cut -d: -f7 || true)"
+if [[ "$current_shell" != "$fish_path" ]]; then
+    echo "Changing default shell to fish..."
+    chsh -s "$fish_path"
+fi
+
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl --user daemon-reload || true
+    systemctl --user enable --now podman.socket || true
+    if [[ -f "$XDG_CONFIG_HOME/systemd/user/kompact.service" ]]; then
+        systemctl --user enable --now kompact.service || true
+    fi
+    if [[ -f "$XDG_CONFIG_HOME/systemd/user/rclone-bisync-obsidian.timer" && -f "$XDG_CONFIG_HOME/rclone/rclone.conf" ]]; then
+        systemctl --user enable --now rclone-bisync-obsidian.timer || true
+    fi
 fi
 
 if [[ ${#FAILED_PACKAGES[@]} -gt 0 ]]; then

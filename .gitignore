@@ -1,0 +1,16 @@
+# Caches and generated files
+**/__pycache__/
+*.pyc
+
+# Old shell/config leftovers no longer tracked
+/.config/zsh/
+/.config/broot/
+
+# Secrets kept untracked until handled via Bitwarden / yadm archive
+/.ssh/id_ed25519
+/.ssh/known_hosts
+/.ssh/known_hosts.old
+/.ssh/aur
+/.ssh/aur.pub
+/.ssh/laptop-sanches-ed25519
+/.ssh/laptop-sanches-ed25519.pub

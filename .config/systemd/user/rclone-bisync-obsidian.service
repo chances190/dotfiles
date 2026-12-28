@@ -1,0 +1,22 @@
+[Unit]
+Description=Rclone Bisync Obsidian Vault with Google Drive
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/rclone bisync \
+    %h/Documents/Obsidian \
+    "drive-vsmn:Outros/Obsidian Vault" \
+    --create-empty-src-dirs \
+    --exclude ".obsidian/workspace.json" \
+    --exclude ".obsidian/workspace-mobile.json" \
+    --exclude ".obsidian/cache/**" \
+    --exclude ".trash/**" \
+    --resilient \
+    --recover \
+    --conflict-resolve newer \
+    --conflict-loser num \
+    --track-renames \
+    --max-delete 30 \
+    --max-delete-renames-aware \
+    --verbose
