@@ -6,5 +6,4 @@ micro
 ripgrep-all
 starship
 tealdeer
-unifetch
 vivid
