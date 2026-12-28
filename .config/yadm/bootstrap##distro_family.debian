@@ -25,22 +25,45 @@ if command -v fdfind >/dev/null 2>&1 && ! command -v fd >/dev/null 2>&1; then
 fi
 
 if [[ -f "$YADM_CONF_DIR/brew-packages.txt" ]]; then
-    if command -v brew >/dev/null 2>&1; then
-        read_list "$YADM_CONF_DIR/brew-packages.txt" brew_packages
-        echo "Installing packages with Homebrew..."
-        for package in "${brew_packages[@]}"; do
-            if ! brew install "$package"; then
-                FAILED_PACKAGES+=("brew:$package")
-            fi
-        done
-    else
-        echo "Skipping Homebrew packages (brew not installed)."
+    if ! command -v brew >/dev/null 2>&1; then
+        echo "Installing Homebrew..."
+        brew_installer="$(mktemp)"
+        if ! curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$brew_installer"; then
+            echo "Failed to download Homebrew installer." >&2
+            exit 1
+        fi
+        if ! NONINTERACTIVE=1 /bin/bash "$brew_installer"; then
+            rm -f "$brew_installer"
+            echo "Failed to install Homebrew." >&2
+            exit 1
+        fi
+        rm -f "$brew_installer"
+        if [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+        fi
     fi
+    if ! command -v brew >/dev/null 2>&1; then
+        echo "Homebrew is not available after installation." >&2
+        exit 1
+    fi
+    read_list "$YADM_CONF_DIR/brew-packages.txt" brew_packages
+    echo "Installing packages with Homebrew..."
+    for package in "${brew_packages[@]}"; do
+        if ! brew install "$package"; then
+            FAILED_PACKAGES+=("brew:$package")
+        fi
+    done
 fi
 
 if [[ -f "$YADM_CONF_DIR/flatpak-apps.txt" ]]; then
-    if command -v flatpak >/dev/null 2>&1; then
-        flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
+    if ! command -v flatpak >/dev/null 2>&1; then
+        echo "flatpak is required for flatpak-apps.txt but is not installed." >&2
+        FAILED_PACKAGES+=("flatpak:missing")
+    else
+        if ! flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo; then
+            echo "Failed to add Flathub remote." >&2
+            FAILED_PACKAGES+=("flatpak:flathub-remote")
+        fi
         read_list "$YADM_CONF_DIR/flatpak-apps.txt" flatpak_apps
         echo "Installing Flatpak apps..."
         for app in "${flatpak_apps[@]}"; do
@@ -48,11 +71,10 @@ if [[ -f "$YADM_CONF_DIR/flatpak-apps.txt" ]]; then
                 FAILED_PACKAGES+=("flatpak:$app")
             fi
         done
-    else
-        echo "Skipping Flatpak apps (flatpak not installed)."
     fi
 fi
 
 setup_fish
+setup_fish_plugins
 enable_user_services
 finish_bootstrap

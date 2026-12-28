@@ -13,6 +13,12 @@ Eventually either move these into Bitwarden, or store the passphrase for
 archive, and commit it. `.config/yadm/encrypt` already lists the SSH paths to
 include.
 
+## Fish plugins
+
+Plugins are declared in `.config/fish/fish_plugins` and installed/updated by
+fisher during bootstrap (`fisher update`). Plugin files are untracked; keep
+customizations in tracked files such as `.config/fish/conf.d/fifc-custom.fish`.
+
 ## LibreWolf
 
 Hardening prefs live in `.config/librewolf/librewolf/librewolf.overrides.cfg`

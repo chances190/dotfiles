@@ -27,5 +27,6 @@ if ! paru -S --noconfirm --needed "${packages[@]}"; then
 fi
 
 setup_fish
+setup_fish_plugins
 enable_user_services
 finish_bootstrap

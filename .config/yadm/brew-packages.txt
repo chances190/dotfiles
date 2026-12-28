@@ -3,6 +3,7 @@ curlie
 eza
 git-delta
 micro
+opencode
 ripgrep-all
 starship
 tealdeer

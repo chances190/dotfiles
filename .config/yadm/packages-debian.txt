@@ -5,12 +5,15 @@
 
 # Core
 build-essential
+ca-certificates
 curl
+file
 fish
 flatpak
 git
 gnupg
 libsecret-tools
+procps
 python3
 
 # CLI packages with Debian packages

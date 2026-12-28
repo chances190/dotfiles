@@ -1,0 +1,17 @@
+[Libinput][10182][3395][VEN_27C6:00 27C6:0D43 Mouse]
+Enabled=false
+PointerAcceleration=0.000
+PointerAccelerationProfile=1
+
+[Libinput][10182][3395][VEN_27C6:00 27C6:0D43 Touchpad]
+ClickMethod=2
+NaturalScroll=true
+
+[Libinput][14139][4639][VXE R1 S BT Keyboard]
+Enabled=false
+
+[Libinput][14139][4639][VXE R1 S BT Mouse]
+PointerAccelerationProfile=1
+
+[Libinput][6392][3993][USB OPTICAL MOUSE ]
+PointerAccelerationProfile=1

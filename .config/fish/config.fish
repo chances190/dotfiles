@@ -2,6 +2,11 @@
 
 ### ---- Paths & XDG Base Directories ----
 fish_add_path -g "$HOME/.local/bin" "$HOME/.cache/.bun/bin"
+
+# Homebrew (Linuxbrew) on non-Arch systems
+if test -d /home/linuxbrew/.linuxbrew/bin
+    fish_add_path -g /home/linuxbrew/.linuxbrew/bin
+end
 set -gx XDG_CONFIG_HOME "$HOME/.config"
 set -gx XDG_CACHE_HOME "$HOME/.cache"
 set -gx XDG_DATA_HOME "$HOME/.local/share"
@@ -22,10 +27,8 @@ set -gx BAT_OPTS "--strip-ansi=auto"
 set -gx DOCKER_HOST unix://"$XDG_RUNTIME_DIR"/podman/podman.sock
 
 ### ---- AI Tools ----
-if type -q secret-tool
-    set -gx OPENROUTER_API_KEY (secret-tool lookup api openrouter 2>/dev/null)
-    set -gx GEMINI_API_KEY (secret-tool lookup api gemini 2>/dev/null)
-end
+set -gx OPENROUTER_API_KEY (secret-tool lookup api openrouter)
+set -gx GEMINI_API_KEY (secret-tool lookup api gemini)
 
 ### ---- Development Environments ----
 # Rust
@@ -98,9 +101,7 @@ alias adb='/usr/bin/adb'
 # ==== THEME & EXTERNAL TOOL INITIALIZATION ===================================
 
 ### ---- Visuals & Theme ----
-if type -q vivid
-    set -gx LS_COLORS (vivid generate molokai)
-end
+set -gx LS_COLORS (vivid generate molokai)
 
 if status is-interactive
     fish_config theme choose monokai

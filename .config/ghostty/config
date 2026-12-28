@@ -9,6 +9,7 @@ selection-invert-fg-bg = true
 cursor-style = bar
 mouse-shift-capture = always
 theme = Monokai Pro Machine
+font-family = Cascadia Mono NF
 clipboard-read = allow
 clipboard-write = allow
 shell-integration = detect

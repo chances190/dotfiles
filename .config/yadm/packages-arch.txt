@@ -2,6 +2,7 @@
 
 # Core CLI
 bat
+curl
 curlie
 eza
 fd
@@ -28,6 +29,9 @@ vivid
 
 # Desktop
 fcitx5
+fcitx5-configtool
+fcitx5-gtk
+fcitx5-qt
 ghostty
 git-credential-manager-bin
 librewolf-bin

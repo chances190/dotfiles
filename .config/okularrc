@@ -1,0 +1,33 @@
+MenuBar=Disabled
+
+[Desktop Entry]
+FullScreen=false
+
+[General]
+LockSidebar=true
+ShowSidebar=false
+
+[MainWindow]
+MenuBar=Disabled
+
+[Recent Files]
+File1[$e]=$HOME/Documents/eOTA/v2.pdf
+File10[$e]=$HOME/Projects/iot-cooja/docs/report/proposta_atividade.pdf
+File2[$e]=$HOME/Documents/eOTA/v3.pdf
+File3[$e]=$HOME/Downloads/pr-11-4982-tara-methodology-and-description.pdf
+File4[$e]=$HOME/Downloads/11_Amplificador_diferencial.pdf
+File5[$e]=$HOME/Documents/eOTA/Análise de Riscos STRIDE.md
+File6[$e]=$HOME/Documents/eOTA/Apresentação Stellantis 10-2026 - Adoção Estratégica do Padrão Uptane.md
+File7[$e]=$HOME/Downloads/12_Amplificadores_operacionais.pdf
+File8[$e]=$HOME/Projects/iot-cooja/docs/report/slides.pdf
+File9[$e]=$HOME/Projects/iot-cooja/docs/report/build/proposta_atividade.pdf
+Name1[$e]=v2.pdf
+Name10[$e]=proposta_atividade.pdf
+Name2[$e]=v3.pdf
+Name3[$e]=pr-11-4982-tara-methodology-and-description.pdf
+Name4[$e]=11_Amplificador_diferencial.pdf
+Name5[$e]=Análise de Riscos STRIDE.md
+Name6[$e]=Apresentação Stellantis 10-2026 - Adoção Estratégica do Padrão Uptane.md
+Name7[$e]=12_Amplificadores_operacionais.pdf
+Name8[$e]=slides.pdf
+Name9[$e]=proposta_atividade.pdf

@@ -2,9 +2,15 @@
 **/__pycache__/
 *.pyc
 
-# Old shell/config leftovers no longer tracked
+# Old shell config leftovers no longer tracked
 /.config/zsh/
-/.config/broot/
+
+# Fish plugin files managed by fisher (declared in fish_plugins)
+/.config/fish/functions/_fifc*.fish
+/.config/fish/functions/fifc.fish
+/.config/fish/functions/_natural_selection*.fish
+/.config/fish/conf.d/fifc.fish
+/.config/fish/completions/fifc.fish
 
 # yadm alternate target generated from bootstrap##distro_family.*
 /.config/yadm/bootstrap
